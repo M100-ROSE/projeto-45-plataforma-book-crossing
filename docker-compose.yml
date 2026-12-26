@@ -1,0 +1,46 @@
+# Projeto 45 — Plataforma Book Crossing
+# Uso: docker compose up --build
+#   Front-end (Next.js): http://localhost:3000
+#   Back-end  (FastAPI): http://localhost:8000  (docs em /docs)
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: 8000
+      CORS_ORIGINS: "*"
+      # Arquivo JSON de fallback dentro do container (padrão: /app/data/livros.json)
+      # DATA_FILE: /app/data/livros.json
+      # PostgreSQL é OPCIONAL — exige a imagem com requirements-postgres.txt (psycopg):
+      # DATABASE_URL: postgresql://bookcrossing:bookcrossing@postgres:5432/bookcrossing
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # URL pública do backend vista pelo NAVEGADOR (não pelo container)
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # --- PostgreSQL opcional (o backend funciona sem ele, usando JSON local) ---
+  # postgres:
+  #   image: postgres:16-alpine
+  #   environment:
+  #     POSTGRES_USER: bookcrossing
+  #     POSTGRES_PASSWORD: bookcrossing
+  #     POSTGRES_DB: bookcrossing
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   restart: unless-stopped
+
+# volumes:
+#   postgres_data:

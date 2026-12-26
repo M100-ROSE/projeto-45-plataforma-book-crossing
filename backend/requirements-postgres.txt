@@ -1,0 +1,2 @@
+# Dependência opcional para persistência em PostgreSQL (ativa quando DATABASE_URL existe)
+psycopg[binary]>=3.1

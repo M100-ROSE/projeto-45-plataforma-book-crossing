@@ -1,0 +1,99 @@
+# ============================================================
+# Sistema operacional e editores
+# ============================================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ============================================================
+# Node.js (front-end e back-end)
+# ============================================================
+node_modules/
+dist/
+dist-ssr/
+.next/
+out/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+.vercel
+.eslintcache
+
+# ============================================================
+# Ambiente e segredos (nunca commitar)
+# ============================================================
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.jks
+*.keystore
+keystore.properties
+
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ============================================================
+# Swift / Xcode (iOS)
+# ============================================================
+DerivedData/
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+*.xcuserstate
+*.xcresult
+.build/
+.swiftpm/
+Pods/
+build/
+
+# ============================================================
+# Gradle / Android / Kotlin
+# ============================================================
+.gradle/
+local.properties
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+*.iml
+*.ipr
+*.iws
+
+# ============================================================
+# Dados locais e bancos em arquivo
+# ============================================================
+**/data/*.json
+**/data/*.tmp
+*.sqlite
+*.sqlite3
+*.db
+
+# ============================================================
+# Caches e logs diversos
+# ============================================================
+.cache/
+*.log
